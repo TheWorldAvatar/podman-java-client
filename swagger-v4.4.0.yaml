@@ -10228,12 +10228,12 @@ paths:
             parameters:
                 - description: Full or partial ID or full name of the container to rename
                   in: path
-                  name: name
+                  name: oldName
                   required: true
                   type: string
                 - description: New name for the container
                   in: query
-                  name: name
+                  name: newName
                   required: true
                   type: string
             produces:
@@ -12041,12 +12041,12 @@ paths:
             parameters:
                 - description: Full or partial ID or full name of the container to rename
                   in: path
-                  name: name
+                  name: oldName
                   required: true
                   type: string
                 - description: New name for the container
                   in: query
-                  name: name
+                  name: newName
                   required: true
                   type: string
             produces:
@@ -12128,12 +12128,12 @@ paths:
             parameters:
                 - description: the name or id of the container
                   in: path
-                  name: name
+                  name: oldName
                   required: true
                   type: string
                 - description: the name of the container when restored from a tar. can only be used with import
                   in: query
-                  name: name
+                  name: newName
                   type: string
                 - description: keep all temporary checkpoint files
                   in: query
