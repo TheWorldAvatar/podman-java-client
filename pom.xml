@@ -14,30 +14,18 @@
     <url>https://theworldavatar.io</url>
 
     <parent>
-        <groupId>uk.ac.cam.cares.jps</groupId>
-        <artifactId>jps-parent-pom</artifactId>
-        <version>2.3.2</version>
+        <groupId>io.theworldavatar</groupId>
+        <artifactId>theworldavatar-bom</artifactId>
+        <version>2.0.5-SNAPSHOT</version>
     </parent>
 
     <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
-        <maven.compiler.release>11</maven.compiler.release>
         <revision>4.4.0</revision>
-        <changelist>-1</changelist>
+        <changelist>-2</changelist>
         <!--podman.file>https://storage.googleapis.com/libpod-master-releases/swagger-v4.4.yaml</podman.file-->
         <podman.file>${project.basedir}/swagger-v${revision}.yaml</podman.file>
 
     </properties>
-
-    <!-- Repository locations to fetch from -->
-    <repositories>
-        <repository>
-            <id>github</id>
-            <name>The World Avatar Maven Repository</name>
-            <url>https://maven.pkg.github.com/TheWorldAvatar/*</url>
-        </repository>
-    </repositories>
 
     <!-- Repository locations to deploy to -->
     <distributionManagement>
@@ -58,7 +46,6 @@
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jdk8</artifactId>
-            <version>${jackson.version}</version>
         </dependency>
 
         <!--
@@ -86,15 +73,11 @@
             <artifactId>jersey-media-multipart</artifactId>
         </dependency>
 
-        <!-- https://mvnrepository.com/artifact/com.brsanthu/migbase64 -->
+        <!-- Source: https://mvnrepository.com/artifact/io.swagger.core.v3/swagger-annotations -->
         <dependency>
-            <groupId>com.brsanthu</groupId>
-            <artifactId>migbase64</artifactId>
-        </dependency>
-
-        <dependency>
-            <groupId>io.swagger</groupId>
+            <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations</artifactId>
+            <version>2.2.56</version>
         </dependency>
 
     </dependencies>
@@ -104,8 +87,9 @@
         <plugins>
 
             <plugin>
-                <groupId>io.swagger</groupId>
+                <groupId>io.swagger.codegen.v3</groupId>
                 <artifactId>swagger-codegen-maven-plugin</artifactId>
+                <version>3.0.86</version>
                 <executions>
                     <execution>
                         <?m2e execute onConfiguration?>
@@ -120,8 +104,10 @@
                             <modelPackage>${project.groupId}.swagger.podman.model</modelPackage>
                             <apiPackage>${project.groupId}.swagger.podman.api</apiPackage>
                             <configOptions>
-                                <dateLibrary>legacy</dateLibrary>
-                                <library>jersey2</library>
+                                <java8>true</java8>
+                                <dateLibrary>java11</dateLibrary>
+                                <jakarta>true</jakarta>
+                                <library>jersey3</library>
                             </configOptions>
                             <addCompileSourceRoot>true</addCompileSourceRoot>
                             <generateApis>true</generateApis>
