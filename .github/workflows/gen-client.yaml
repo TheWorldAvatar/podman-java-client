@@ -9,7 +9,7 @@ jobs:
   generate-client:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - name: Setup Java JDK
         uses: actions/setup-java@v4.7.1
         with:
