@@ -16,16 +16,24 @@
     <parent>
         <groupId>io.theworldavatar</groupId>
         <artifactId>theworldavatar-bom</artifactId>
-        <version>2.0.5-SNAPSHOT</version>
+        <version>2.0.5</version>
     </parent>
 
     <properties>
         <revision>4.4.0</revision>
-        <changelist>-2</changelist>
+        <changelist>-3</changelist>
         <!--podman.file>https://storage.googleapis.com/libpod-master-releases/swagger-v4.4.yaml</podman.file-->
         <podman.file>${project.basedir}/swagger-v${revision}.yaml</podman.file>
-
     </properties>
+
+    <!-- Repository locations to fetch from -->
+    <repositories>
+        <repository>
+            <id>github</id>
+            <name>The World Avatar Maven Repository</name>
+            <url>https://maven.pkg.github.com/TheWorldAvatar/baselib</url>
+        </repository>
+    </repositories>
 
     <!-- Repository locations to deploy to -->
     <distributionManagement>
@@ -77,7 +85,7 @@
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations</artifactId>
-            <version>2.2.56</version>
+            <version>3.0.0</version>
         </dependency>
 
     </dependencies>
