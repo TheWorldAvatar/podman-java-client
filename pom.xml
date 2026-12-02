@@ -21,10 +21,9 @@
 
     <properties>
         <revision>4.4.0</revision>
-        <changelist>-3-SNAPSHOT</changelist>
+        <changelist>-3</changelist>
         <!--podman.file>https://storage.googleapis.com/libpod-master-releases/swagger-v4.4.yaml</podman.file-->
         <podman.file>${project.basedir}/swagger-v${revision}.yaml</podman.file>
-
     </properties>
 
     <!-- Repository locations to fetch from -->
