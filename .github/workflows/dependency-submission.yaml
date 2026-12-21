@@ -34,7 +34,7 @@ jobs:
           server-password: MAVEN_PASSWORD
 
       - name: Submit dependency snapshot
-        uses: advanced-security/maven-dependency-submission-action@v5
+        uses: advanced-security/maven-dependency-submission-action@v6
         env:
           MAVEN_USERNAME: ${{ github.actor }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
