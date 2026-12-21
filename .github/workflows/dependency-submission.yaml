@@ -1,0 +1,37 @@
+name: Maven Dependency Submission
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'pom.xml'
+      - '.mvn/maven.config'
+  workflow_dispatch:
+
+permissions:
+  contents: write # submit the dependency snapshot
+  packages: read  # download the parent POM from GitHub Packages
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Writes ~/.m2/settings.xml with credentials for the "github" repository id,
+      # so Maven can download io.theworldavatar:theworldavatar-bom.
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: "25"
+          distribution: temurin
+          cache: maven
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+
+      - name: Submit dependency snapshot
+        uses: advanced-security/maven-dependency-submission-action@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
