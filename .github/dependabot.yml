@@ -4,13 +4,21 @@
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
+registries:
+  twa-baselib:
+    type: maven-repository
+    url: https://maven.pkg.github.com/TheWorldAvatar/baselib
+    username: ${{secrets.MAVEN_USERNAME}}
+    password: ${{secrets.MAVEN_PASSWORD}}
+
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "daily"
   - package-ecosystem: "maven" # See documentation for possible values
     directory: "/" # Location of package manifests
-    registries: "*"
+    registries:
+      - twa-baselib
     schedule:
-      interval: "weekly"
+      interval: "daily"
